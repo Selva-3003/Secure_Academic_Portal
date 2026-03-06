@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePortal | Identity Verification</title>
+
+    <!-- Fonts: Outfit (Modern & Geometrical) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Fallback -->
+    <style>
+        body {
+            background: #0f172a;
+        }
+    </style>
+
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --dark: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-glow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            /* Solid fallback */
+            background: var(--dark);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* --- Animated Mesh Background --- */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 0% 0%, #1e293b 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, #0f172a 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #1e1b4b 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            filter: blur(80px);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        .bg-blob-2 {
+            bottom: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: #3b82f6;
+            animation: move 15s infinite alternate-reverse;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(100px, 100px) scale(1.2);
+            }
+        }
+
+        /* --- Glassmorphic Container --- */
+        .main-container {
+            width: 950px;
+            height: 600px;
+            /* Increased height for register form */
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            display: flex;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* --- Left Brand Section --- */
+        .brand-section {
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-wrapper i {
+            font-size: 32px;
+            color: var(--primary);
+            text-shadow: var(--text-glow);
+        }
+
+        .logo-wrapper span {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-content h1 {
+            font-size: 3.5rem;
+            line-height: .9;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.4));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-content p {
+            font-size: 16px;
+            color: #94a3b8;
+            max-width: 300px;
+            line-height: 1.6;
+        }
+
+        /* --- Right Form Section --- */
+        .form-section {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Center horizontally */
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .sub-text {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        /* --- Inputs --- */
+        .input-box {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            transition: 0.3s;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: #fff;
+            outline: none;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        .input-box input:focus+i {
+            color: var(--primary);
+        }
+
+        /* --- Buttons --- */
+        .btn-prime {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border: none;
+            border-radius: 16px;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 12px;
+            box-shadow: 0 10px 20px -5px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-prime:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(0, 242, 254, 0.5);
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .toggle-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        /* --- Role Select --- */
+        select option {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        /* --- Transitions --- */
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+
+        .active-view {
+            display: block !important;
+            opacity: 1;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* Floating Nav for Mobile */
+        @media (max-width: 768px) {
+            .main-container {
+                width: 95vw;
+                height: auto;
+                flex-direction: column;
+            }
+
+            .brand-section {
+                display: none;
+            }
+
+            .form-section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="bg-blob"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <div class="main-container">
+
+        <!-- Unique Brand Sidebar -->
+        <div class="brand-section">
+            <div class="logo-wrapper">
+                <i class="ph-fill ph-shield-checkered"></i>
+                <span>SecurePortal</span>
+            </div>
+
+            <div class="brand-content">
+                <h1 id="brandHeadline">Secure Arrival.</h1>
+                <p id="brandSubtext">The next generation of academic integrity and private communication.</p>
+            </div>
+
+            <div style="font-size: 0.8rem; color: #475569;">
+                &copy; 2026 SecurePortal Systems.
+            </div>
+        </div>
+
+        <!-- Dynamic Form Section -->
+        <div class="form-section">
+
+            <!-- LOGIN VIEW -->
+            <div id="loginView" class="form-wrapper active-view">
+                <h2>Welcome Back</h2>
+                <p class="sub-text">Please verify your identity to continue.</p>
+
+                <form id="loginForm">
+                    <div class="input-box">
+                        <i class="ph ph-at"></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+
+                    <button type="submit" class="btn-prime">Verify & Enter</button>
+
+                    <p class="toggle-text">
+                        No account? <a href="javascript:void(0)" onclick="toggleView(true)">Create one</a>
+                    </p>
+                </form>
+            </div>
+
+            <!-- REGISTER VIEW -->
+            <div id="registerView" class="form-wrapper hidden">
+                <h2>New Identity</h2>
+                <p class="sub-text">Initialize your secure academic profile.</p>
+
+                <form id="registerForm">
+                    <div class="input-box">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="regName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Academic Email" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="ph ph-shield-star"></i>
+                        <input type="password" id="regPassword" placeholder="Secure Password" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="ph ph-identification-card"></i>
+                        <select id="regRole">
+                            <option value="student">Student Account</option>
+                            <option value="faculty">Faculty Member</option>
+                            <option value="admin">System Admin</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-prime">Initialize Profile</button>
+
+                    <p class="toggle-text">
+                        Already verified? <a href="javascript:void(0)" onclick="toggleView(false)">Sign In</a>
+                    </p>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const loginView = document.getElementById('loginView');
+        const registerView = document.getElementById('registerView');
+        const brandHeadline = document.getElementById('brandHeadline');
+        const brandSubtext = document.getElementById('brandSubtext');
+
+        function toggleView(showRegister) {
+            if (showRegister) {
+                loginView.classList.add('hidden');
+                loginView.classList.remove('active-view');
+                registerView.classList.remove('hidden');
+                registerView.classList.add('active-view');
+                brandHeadline.innerText = "Join the Core.";
+                brandSubtext.innerText = "Access a world of encrypted academic excellence and zero-trust security.";
+            } else {
+                registerView.classList.add('hidden');
+                registerView.classList.remove('active-view');
+                loginView.classList.remove('hidden');
+                loginView.classList.add('active-view');
+                brandHeadline.innerText = "Secure Arrival.";
+                brandSubtext.innerText = "The next generation of academic integrity and private communication.";
+            }
+        }
+
+        // Configuration for separate backend
+        const API_BASE = 'http://localhost:3000';
+
+        // --- API HANDLERS ---
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = e.target.querySelector('button');
+            btn.innerText = 'Verifying Identity...';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(data.message || 'Verification Failed');
+                    btn.innerText = 'Verify & Enter';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Failure');
+                btn.innerText = 'Verify & Enter';
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            const btn = e.target.querySelector('button');
+            btn.innerText = 'Initializing...';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password, role })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('Profile Initialized! Redirecting...');
+                    toggleView(false);
+                } else {
+                    alert(data.message || 'Initialization Failed');
+                    btn.innerText = 'Initialize Profile';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Failure');
+                btn.innerText = 'Initialize Profile';
+            }
+        });
+
+        // URL Check for signup path
+        window.addEventListener('load', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('type') === 'signup') toggleView(true);
+        });
+    </script>
+    <!-- Icons at the end to prevent rendering block -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</body>
+
+</html>

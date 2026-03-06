@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SecurePortal</title>
+    <!-- Fonts: Montserrat & Inter -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #38b2ac;
+            --primary-dark: #319795;
+            --bg-light: #f6f5f7;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            background: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Replicating the split-pane look of Image 2 */
+        .page-container {
+            display: flex;
+            width: 850px;
+            height: 520px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .left-pane {
+            flex: 1;
+            background: linear-gradient(to right, #48bb78, #38b2ac);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Geometric pattern */
+        .left-pane::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 20%);
+        }
+
+        .left-pane h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .left-pane p {
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            z-index: 2;
+        }
+
+        .right-pane {
+            flex: 1;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .right-pane h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .brand-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .brand-logo i {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .brand-logo span {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .input-container {
+            background-color: #eee;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-container i {
+            color: #999;
+            margin-right: 10px;
+        }
+
+        input,
+        select {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        button {
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 12px 45px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 80ms ease-in;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button.ghost {
+            background: transparent;
+            border: 1px solid #fff;
+            z-index: 2;
+        }
+
+        .social-container {
+            margin: 15px 0;
+        }
+
+        .social-container a {
+            border: 1px solid #DDDDDD;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 5px;
+            height: 40px;
+            width: 40px;
+            color: #333;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Brand on the green part -->
+        <div class="brand-logo">
+            <i class="fas fa-shield-halved"></i>
+            <span>SecurePortal</span>
+        </div>
+
+        <div class="left-pane">
+            <h1>Welcome Back!</h1>
+            <p>To keep connected with us please login with your personal info</p>
+            <button class="ghost" onclick="window.location.href='index.html'">Sign In</button>
+        </div>
+
+        <div class="right-pane">
+            <h1>Create Account</h1>
+            <div class="social-container">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <span style="font-size: 12px; color: #777;">or use your email for registration:</span>
+
+            <form id="registerForm" style="width: 100%;">
+                <div class="input-container">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regName" placeholder="Name" required />
+                </div>
+                <div class="input-container">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email" required />
+                </div>
+                <div class="input-container">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Password" required />
+                </div>
+                <div class="input-container">
+                    <i class="fas fa-user-tag"></i>
+                    <select id="regRole">
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password, role })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('Registration successful! Redirecting to login...');
+                    // Redirect to login page as requested
+                    window.location.href = 'index.html';
+                } else {
+                    alert(data.message || data.msg || 'Registration failed');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error');
+            }
+        });
+    </script>
+</body>
+
+</html>
